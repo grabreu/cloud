@@ -1,24 +1,24 @@
-name: terraform
+name: infra
 
 on:
   pull_request:
     paths:
       - "envs/**"
       - "!**/*.md"
-      - ".github/workflows/terraform.yml"
+      - ".github/workflows/infra.yml"
   push:
     branches:
       - main
     paths:
       - "envs/**"
       - "!**/*.md"
-      - ".github/workflows/terraform.yml"
+      - ".github/workflows/infra.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: terraform-${{ github.ref }}
+  group: infra-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
