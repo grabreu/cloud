@@ -1,8 +1,27 @@
 # cloud
 
+[![terraform](https://github.com/grabreu/cloud/actions/workflows/terraform.yml/badge.svg?branch=main)](https://github.com/grabreu/cloud/actions/workflows/terraform.yml)
 [![License](https://img.shields.io/github/license/grabreu/cloud)](LICENSE)
 
 Shared Azure resources for my projects, as code.
+
+## Resources
+
+| Resource       | Name                 |
+| -------------- | -------------------- |
+| Resource group | `rg-grabreu-prd-brs` |
+
+## Usage
+
+State is in the HCP Terraform workspace `cloud-prd` (execution mode **Local**); CI only runs fmt and validate. Needs `terraform login`.
+
+```powershell
+az login
+$env:ARM_SUBSCRIPTION_ID = az account show --query id --output tsv
+terraform -chdir=envs/prd init
+terraform -chdir=envs/prd plan
+terraform -chdir=envs/prd apply
+```
 
 ## License
 

@@ -12,6 +12,13 @@ desktop.ini
 !.vscode/extensions.json
 !.vscode/settings.json
 
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
 # Secrets
 .env
 .env.*
