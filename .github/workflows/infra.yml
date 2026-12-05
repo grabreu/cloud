@@ -4,14 +4,14 @@ on:
   pull_request:
     paths:
       - "envs/**"
-      - "!**/*.md"
+      - "!envs/**/*.md"
       - ".github/workflows/infra.yml"
   push:
     branches:
       - main
     paths:
       - "envs/**"
-      - "!**/*.md"
+      - "!envs/**/*.md"
       - ".github/workflows/infra.yml"
 
 permissions:
