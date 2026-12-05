@@ -1,6 +1,6 @@
 # cloud
 
-[![terraform](https://github.com/grabreu/cloud/actions/workflows/terraform.yml/badge.svg?branch=main)](https://github.com/grabreu/cloud/actions/workflows/terraform.yml)
+[![infra](https://github.com/grabreu/cloud/actions/workflows/infra.yml/badge.svg?branch=main)](https://github.com/grabreu/cloud/actions/workflows/infra.yml)
 [![License](https://img.shields.io/github/license/grabreu/cloud)](LICENSE)
 
 Shared Azure resources for my projects, as code.
@@ -23,6 +23,14 @@ $env:ARM_SUBSCRIPTION_ID = az account show --query id --output tsv
 terraform -chdir=envs/prd init
 terraform -chdir=envs/prd plan
 terraform -chdir=envs/prd apply
+```
+
+## Checks
+
+```bash
+terraform fmt -check -recursive
+terraform -chdir=envs/prd init -backend=false
+terraform -chdir=envs/prd validate
 ```
 
 ## License
