@@ -25,5 +25,5 @@ Shared Azure resources for my projects, as code.
 
 ## Conventions
 
-- Commits: [Conventional Commits](https://www.conventionalcommits.org), e.g. `docs: add new repository runbook`.
-- Branches: `<type>/<short-description>`, e.g. `docs/repository-basics`.
+- Commits: [Conventional Commits](https://www.conventionalcommits.org), e.g. `docs: update readme`.
+- Branches: `<type>/<short-description>`, e.g. `docs/update-readme`.
