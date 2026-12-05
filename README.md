@@ -7,9 +7,11 @@ Shared Azure resources for my projects, as code.
 
 ## Resources
 
-| Resource       | Name                 |
-| -------------- | -------------------- |
-| Resource group | `rg-grabreu-prd-brs` |
+| Resource                   | Name                  |
+| -------------------------- | --------------------- |
+| Resource group             | `rg-grabreu-prd-brs`  |
+| Log Analytics workspace    | `log-grabreu-prd-brs` |
+| Container Apps environment | `cae-grabreu-prd-brs` |
 
 ## Usage
 

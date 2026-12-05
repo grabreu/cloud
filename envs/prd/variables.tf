@@ -13,3 +13,11 @@ variable "location" {
 variable "location_short" {
   type = string
 }
+
+variable "log_retention_days" {
+  type = number
+}
+
+variable "log_daily_quota_gb" {
+  type = number
+}
