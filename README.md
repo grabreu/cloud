@@ -15,11 +15,14 @@ Shared Azure resources for my projects, as code.
 | Key Vault                  | `kv-grabreu-prd-brs`     |
 | Cosmos DB account          | `cosmos-grabreu-prd-brs` |
 
+Decisions are recorded in [`docs/adr`](docs/adr) and manual procedures in [`docs/runbooks`](docs/runbooks).
+
 ## Usage
 
-State is in the HCP Terraform workspace `cloud-prd` (execution mode **Local**); CI only runs fmt and validate. Needs `terraform login`.
+State is in the HCP Terraform workspace `cloud-prd` (execution mode **Local**); CI only runs fmt and validate.
 
 ```powershell
+terraform login
 az login
 $env:ARM_SUBSCRIPTION_ID = az account show --query id --output tsv
 terraform -chdir=envs/prd init

@@ -65,6 +65,12 @@ gh api -X PUT "repos/$repo/actions/permissions/selected-actions" -F github_owned
 gh api -X PUT "repos/$repo/actions/permissions/artifact-and-log-retention" -F days=7
 ```
 
+If the repository uses pnpm, also allow its action, which is not from a verified creator (without it the workflow fails at startup):
+
+```powershell
+gh api -X PUT "repos/$repo/actions/permissions/selected-actions" -F github_owned_allowed=true -F verified_allowed=true -f "patterns_allowed[]=pnpm/action-setup@*"
+```
+
 ## 4. Ruleset for `main`
 
 ```powershell
