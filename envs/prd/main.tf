@@ -80,3 +80,40 @@ resource "azurerm_cosmosdb_account" "cloud" {
 
   tags = local.tags
 }
+
+resource "azurerm_cognitive_account" "cloud" {
+  name                = "oai-${var.workload}-${local.suffix}"
+  location            = azurerm_resource_group.cloud.location
+  resource_group_name = azurerm_resource_group.cloud.name
+
+  kind                  = "OpenAI"
+  sku_name              = "S0"
+  custom_subdomain_name = "oai-${var.workload}-${local.suffix}"
+  local_auth_enabled    = false
+
+  tags = local.tags
+}
+
+resource "azurerm_cognitive_deployment" "embedding" {
+  name                 = "text-embedding-3-small"
+  cognitive_account_id = azurerm_cognitive_account.cloud.id
+
+  version_upgrade_option = "NoAutoUpgrade"
+
+  model {
+    format  = "OpenAI"
+    name    = "text-embedding-3-small"
+    version = "1"
+  }
+
+  sku {
+    name     = "GlobalStandard"
+    capacity = 10
+  }
+}
+
+resource "azurerm_role_assignment" "openai_user" {
+  scope                = azurerm_cognitive_account.cloud.id
+  role_definition_name = "Cognitive Services OpenAI User"
+  principal_id         = data.azurerm_client_config.current.object_id
+}
