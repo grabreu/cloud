@@ -12,6 +12,7 @@ Shared Azure resources for my projects, as code.
 | Resource group             | `rg-grabreu-prd-brs`  |
 | Log Analytics workspace    | `log-grabreu-prd-brs` |
 | Container Apps environment | `cae-grabreu-prd-brs` |
+| Key Vault                  | `kv-grabreu-prd-brs`  |
 
 ## Usage
 
