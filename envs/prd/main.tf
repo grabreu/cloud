@@ -51,3 +51,32 @@ resource "azurerm_role_assignment" "secrets_officer" {
   role_definition_name = "Key Vault Secrets Officer"
   principal_id         = data.azurerm_client_config.current.object_id
 }
+
+resource "azurerm_cosmosdb_account" "cloud" {
+  name                = "cosmos-${var.workload}-${local.suffix}"
+  location            = azurerm_resource_group.cloud.location
+  resource_group_name = azurerm_resource_group.cloud.name
+
+  offer_type                   = "Standard"
+  free_tier_enabled            = true
+  local_authentication_enabled = false
+
+  capabilities {
+    name = "EnableNoSQLVectorSearch"
+  }
+
+  capacity {
+    total_throughput_limit = 1000
+  }
+
+  consistency_policy {
+    consistency_level = "Session"
+  }
+
+  geo_location {
+    location          = azurerm_resource_group.cloud.location
+    failover_priority = 0
+  }
+
+  tags = local.tags
+}
