@@ -117,3 +117,27 @@ resource "azurerm_role_assignment" "openai_user" {
   role_definition_name = "Cognitive Services OpenAI User"
   principal_id         = data.azurerm_client_config.current.object_id
 }
+
+resource "azurerm_mssql_server" "cloud" {
+  name                = "sql-${var.workload}-${local.suffix}"
+  location            = azurerm_resource_group.cloud.location
+  resource_group_name = azurerm_resource_group.cloud.name
+
+  version             = "12.0"
+  minimum_tls_version = "1.2"
+
+  azuread_administrator {
+    login_username              = "owner"
+    object_id                   = data.azurerm_client_config.current.object_id
+    azuread_authentication_only = true
+  }
+
+  tags = local.tags
+}
+
+resource "azurerm_mssql_firewall_rule" "azure_services" {
+  name             = "AllowAllWindowsAzureIps"
+  server_id        = azurerm_mssql_server.cloud.id
+  start_ip_address = "0.0.0.0"
+  end_ip_address   = "0.0.0.0"
+}
