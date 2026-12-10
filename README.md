@@ -15,6 +15,7 @@ Shared Azure resources for my projects, as code.
 | Key Vault                  | `kv-grabreu-prd-brs`     |
 | Cosmos DB account          | `cosmos-grabreu-prd-brs` |
 | Azure OpenAI               | `oai-grabreu-prd-brs`    |
+| SQL Server                 | `sql-grabreu-prd-brs`    |
 
 Decisions are recorded in [`docs/adr`](docs/adr) and manual procedures in [`docs/runbooks`](docs/runbooks).
 
