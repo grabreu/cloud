@@ -1,25 +1,25 @@
-name: Infra Pipeline
+name: Pipeline
 
 on:
   pull_request:
     paths:
       - "envs/**"
       - "!envs/**/*.md"
-      - ".github/workflows/infra.yml"
+      - ".github/workflows/pipeline.yml"
   push:
     branches:
       - main
     paths:
       - "envs/**"
       - "!envs/**/*.md"
-      - ".github/workflows/infra.yml"
+      - ".github/workflows/pipeline.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: infra-${{ github.ref }}
+  group: pipeline-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
