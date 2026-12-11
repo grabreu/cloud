@@ -1,9 +1,11 @@
 # cloud
 
-[![infra](https://github.com/grabreu/cloud/actions/workflows/infra.yml/badge.svg?branch=main)](https://github.com/grabreu/cloud/actions/workflows/infra.yml)
+[![pipeline](https://github.com/grabreu/cloud/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/grabreu/cloud/actions/workflows/pipeline.yml)
 [![License](https://img.shields.io/github/license/grabreu/cloud)](LICENSE)
 
 Shared Azure resources for my projects, as code.
+
+Docs: [`adr`](docs/adr), [`runbooks`](docs/runbooks).
 
 ## Resources
 
@@ -17,28 +19,38 @@ Shared Azure resources for my projects, as code.
 | Azure OpenAI               | `oai-grabreu-prd-brs`    |
 | SQL Server                 | `sql-grabreu-prd-brs`    |
 
-Decisions are recorded in [`docs/adr`](docs/adr) and manual procedures in [`docs/runbooks`](docs/runbooks).
+## Run
 
-## Usage
+Requires Terraform `~> 1.17` and the Azure CLI. Run the commands from the repository root.
 
-State is in the HCP Terraform workspace `cloud-prd` (execution mode **Local**); CI only runs fmt and validate.
+Once:
 
 ```powershell
 terraform login
 az login
 $env:ARM_SUBSCRIPTION_ID = az account show --query id --output tsv
 terraform -chdir=envs/prd init
+```
+
+Then:
+
+```powershell
 terraform -chdir=envs/prd plan
 terraform -chdir=envs/prd apply
 ```
 
-## Checks
+## Commands
 
 ```bash
+# checks
 terraform fmt -check -recursive
 terraform -chdir=envs/prd init -backend=false
 terraform -chdir=envs/prd validate
 ```
+
+## Deploy
+
+Terraform is applied locally by a human; the state is in the HCP Terraform workspace `cloud-prd` (execution mode **Local**) and CI only runs fmt and validate.
 
 ## License
 
