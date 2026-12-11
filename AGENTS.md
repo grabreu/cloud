@@ -40,6 +40,6 @@ Run the checks in the README of each area you changed.
 
 ## Conventions
 
-- Commits: [Conventional Commits](https://www.conventionalcommits.org) with the area as scope, e.g. `docs(infra): update readme`.
+- Commits: [Conventional Commits](https://www.conventionalcommits.org) as `type: summary`, e.g. `docs: update readme`.
 - Branches: `<type>/<short-description>`, e.g. `docs/update-readme`.
 - Docs: update the relevant README when behavior, commands or configuration change.
