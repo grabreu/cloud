@@ -1,6 +1,6 @@
 # 0001. Terraform state in HCP Terraform with local execution
 
-- **Status:** accepted
+- **Status:** superseded by [0003](0003-terraform-state-in-azure-blob-storage.md)
 - **Date:** 2026-12-05
 
 ## Context
