@@ -21,12 +21,11 @@ Docs: [`adr`](docs/adr), [`runbooks`](docs/runbooks).
 
 ## Run
 
-Requires Terraform `~> 1.17` and the Azure CLI. Run the commands from the repository root.
+Requires Terraform `~> 1.17`, the Azure CLI and access to the [state storage](docs/runbooks/create-state-storage.md). Run the commands from the repository root.
 
 Once:
 
 ```powershell
-terraform login
 az login
 $env:ARM_SUBSCRIPTION_ID = az account show --query id --output tsv
 terraform -chdir=envs/prd init
@@ -50,7 +49,7 @@ terraform -chdir=envs/prd validate
 
 ## Deploy
 
-Terraform is applied locally by a human; the state is in the HCP Terraform workspace `cloud-prd` (execution mode **Local**) and CI only runs fmt and validate.
+Terraform is applied locally by a human; the state is in Azure Blob Storage (`cloud-prd.tfstate` in the `tfstate` container of `stgrabreutfstateprdbrs`) and CI only runs fmt and validate.
 
 ## License
 
