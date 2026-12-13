@@ -141,3 +141,30 @@ resource "azurerm_mssql_firewall_rule" "azure_services" {
   start_ip_address = "0.0.0.0"
   end_ip_address   = "0.0.0.0"
 }
+
+resource "cloudflare_dns_record" "resend_send" {
+  zone_id = data.cloudflare_zone.main.zone_id
+  name    = "send.mail.grabreu.dev"
+  type    = "CNAME"
+  content = "send.forge.rmta.net"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "resend_return" {
+  zone_id = data.cloudflare_zone.main.zone_id
+  name    = "rsend.mail.grabreu.dev"
+  type    = "CNAME"
+  content = "rsend-sae1.forge.rmta.net"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "resend_dkim" {
+  zone_id = data.cloudflare_zone.main.zone_id
+  name    = "resend._domainkey.mail.grabreu.dev"
+  type    = "TXT"
+  content = "\"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDbKVwTnEaaItEfSR3sumjgM3aWNlrQG2Wo7I3LKlmbDFZ2hQGY/ZbCX03Loql8vbCHp7oSi1L8w514KvqDKtbSMZWko9/NgO2A5FKd8eVXCcxKlj4ml3yTHTeFcd+7vIO4R1fZwlPs2h1193d8Xjln7VA4XeKUPlHyQpb3M1Ze1wIDAQAB\""
+  ttl     = 1
+  proxied = false
+}

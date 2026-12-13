@@ -21,13 +21,14 @@ Docs: [`adr`](docs/adr), [`runbooks`](docs/runbooks).
 
 ## Run
 
-Requires Terraform `~> 1.17`, the Azure CLI and access to the [state storage](docs/runbooks/create-state-storage.md). Run the commands from the repository root.
+Requires Terraform `~> 1.17`, the Azure CLI, a Cloudflare API token with `DNS: Edit` and `Zone: Read` on `grabreu.dev`, and access to the [state storage](docs/runbooks/create-state-storage.md). Run the commands from the repository root.
 
 Once:
 
 ```powershell
 az login
 $env:ARM_SUBSCRIPTION_ID = az account show --query id --output tsv
+$env:CLOUDFLARE_API_TOKEN = Read-Host "Cloudflare token"
 terraform -chdir=envs/prd init
 ```
 
