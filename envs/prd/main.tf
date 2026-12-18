@@ -144,7 +144,7 @@ resource "azurerm_mssql_firewall_rule" "azure_services" {
 
 resource "cloudflare_dns_record" "resend_send" {
   zone_id = data.cloudflare_zone.main.zone_id
-  name    = "send.mail.grabreu.dev"
+  name    = "send.notify.grabreu.dev"
   type    = "CNAME"
   content = "send.forge.rmta.net"
   ttl     = 1
@@ -153,7 +153,7 @@ resource "cloudflare_dns_record" "resend_send" {
 
 resource "cloudflare_dns_record" "resend_return" {
   zone_id = data.cloudflare_zone.main.zone_id
-  name    = "rsend.mail.grabreu.dev"
+  name    = "rsend.notify.grabreu.dev"
   type    = "CNAME"
   content = "rsend-sae1.forge.rmta.net"
   ttl     = 1
@@ -162,9 +162,18 @@ resource "cloudflare_dns_record" "resend_return" {
 
 resource "cloudflare_dns_record" "resend_dkim" {
   zone_id = data.cloudflare_zone.main.zone_id
-  name    = "resend._domainkey.mail.grabreu.dev"
+  name    = "resend._domainkey.notify.grabreu.dev"
   type    = "TXT"
-  content = "\"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDbKVwTnEaaItEfSR3sumjgM3aWNlrQG2Wo7I3LKlmbDFZ2hQGY/ZbCX03Loql8vbCHp7oSi1L8w514KvqDKtbSMZWko9/NgO2A5FKd8eVXCcxKlj4ml3yTHTeFcd+7vIO4R1fZwlPs2h1193d8Xjln7VA4XeKUPlHyQpb3M1Ze1wIDAQAB\""
+  content = "\"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDgz6u8jlTfWRcGWSfPg2WpYgvnfzhhp+eElk54qxRi7G4Yf/pbgy477c9p/6CYlV/482VjgjAcYhelUktJaT9r2PtPpbxxZmAEALaV9WIDcvkI8JIUvL59f5x9/hcegowzLE0UFnFXU7kUXgCmwkVsoH44667l+Zc+aVtKHYsL6wIDAQAB\""
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "dmarc" {
+  zone_id = data.cloudflare_zone.main.zone_id
+  name    = "_dmarc.grabreu.dev"
+  type    = "TXT"
+  content = "\"v=DMARC1; p=none;\""
   ttl     = 1
   proxied = false
 }
