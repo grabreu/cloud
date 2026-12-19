@@ -41,7 +41,7 @@ terraform -chdir=envs/prd apply
 
 ## Commands
 
-```bash
+```powershell
 # checks
 terraform fmt -check -recursive
 terraform -chdir=envs/prd init -backend=false
