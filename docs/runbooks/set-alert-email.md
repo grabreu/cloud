@@ -1,6 +1,6 @@
 # Set the alert e-mail
 
-> **Status:** draft
+> **Status:** tested on 2026-12-22
 
 To set or change the address that receives the alerts of every project. The address is kept in the Key Vault, so it stays out of the repository. PowerShell, with `az` logged in to the right subscription. The Key Vault must already exist.
 
