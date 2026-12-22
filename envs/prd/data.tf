@@ -5,3 +5,8 @@ data "cloudflare_zone" "main" {
     name = "grabreu.dev"
   }
 }
+
+data "azurerm_key_vault_secret" "alert_email" {
+  name         = "alert-email"
+  key_vault_id = azurerm_key_vault.cloud.id
+}

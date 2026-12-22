@@ -17,6 +17,19 @@ resource "azurerm_log_analytics_workspace" "cloud" {
   tags = local.tags
 }
 
+resource "azurerm_monitor_action_group" "cloud" {
+  name                = "ag-${var.workload}-${local.suffix}"
+  resource_group_name = azurerm_resource_group.cloud.name
+  short_name          = var.workload
+
+  email_receiver {
+    name          = "owner"
+    email_address = data.azurerm_key_vault_secret.alert_email.value
+  }
+
+  tags = local.tags
+}
+
 resource "azurerm_container_app_environment" "cloud" {
   name                = "cae-${var.workload}-${local.suffix}"
   location            = azurerm_resource_group.cloud.location

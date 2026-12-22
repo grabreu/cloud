@@ -13,6 +13,7 @@ Docs: [`adr`](docs/adr), [`runbooks`](docs/runbooks).
 | -------------------------- | ------------------------ |
 | Resource group             | `rg-grabreu-prd-brs`     |
 | Log Analytics workspace    | `log-grabreu-prd-brs`    |
+| Alert action group         | `ag-grabreu-prd-brs`     |
 | Container Apps environment | `cae-grabreu-prd-brs`    |
 | Key Vault                  | `kv-grabreu-prd-brs`     |
 | Cosmos DB account          | `cosmos-grabreu-prd-brs` |
@@ -21,7 +22,7 @@ Docs: [`adr`](docs/adr), [`runbooks`](docs/runbooks).
 
 ## Run
 
-Requires Terraform `~> 1.17`, the Azure CLI, a Cloudflare API token with `DNS: Edit` and `Zone: Read` on `grabreu.dev`, and access to the [state storage](docs/runbooks/create-state-storage.md). Run the commands from the repository root.
+Requires Terraform `~> 1.17`, the Azure CLI, a Cloudflare API token with `DNS: Edit` and `Zone: Read` on `grabreu.dev`, access to the [state storage](docs/runbooks/create-state-storage.md) and the [alert e-mail secret](docs/runbooks/set-alert-email.md). Run the commands from the repository root.
 
 Once:
 
