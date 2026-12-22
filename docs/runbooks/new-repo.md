@@ -107,3 +107,21 @@ gh api -X PUT "repos/$repo/actions/permissions/selected-actions" -F github_owned
 gh api -X PUT "repos/$repo/environments/prd" -F "deployment_branch_policy[protected_branches]=false" -F "deployment_branch_policy[custom_branch_policies]=true"
 gh api -X POST "repos/$repo/environments/prd/deployment-branch-policies" -f name=main
 ```
+
+## 6. SonarQube Cloud (only if the build analyzes the code)
+
+The build fails without the token.
+
+In [SonarQube Cloud](https://sonarcloud.io), in the `grabreu` organization, create the project from the repository:
+
+- With one component, a normal project with the key `grabreu_<repo>`, such as `grabreu_tankobon`.
+- With components, a monorepo project for each one that is analyzed, with the key `grabreu_<repo>_<component>`, such as `grabreu_welcome-mat_api`.
+
+Under **Administration**, **Analysis Method**, turn **Automatic Analysis** off.
+
+Under **My Account**, **Security**, generate a token named `<repo>-github-actions`, such as `tankobon-github-actions`, then set it for GitHub Actions and for Dependabot (each command asks for the value):
+
+```powershell
+gh secret set SONAR_TOKEN --repo $repo
+gh secret set SONAR_TOKEN --repo $repo --app dependabot
+```
